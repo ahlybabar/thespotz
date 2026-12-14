@@ -33,6 +33,7 @@
       <a href="#products" class="nav-link">Menu</a>
       <a href="#manifesto" class="nav-link">Our Mission</a>
       <a href="#about" class="nav-link">About Us</a>
+      <a href="#building-3d" class="nav-link">3D Space</a>
       <a href="#careers" class="nav-link">Careers</a>
       <a href="#faq" class="nav-link">FAQ</a>
       <a href="#contact" class="nav-link">Contact Us</a>
@@ -49,6 +50,7 @@
     <a href="#products" class="mobile-link">Menu</a>
     <a href="#manifesto" class="mobile-link">Our Mission</a>
     <a href="#about" class="mobile-link">About Us</a>
+    <a href="#building-3d" class="mobile-link">3D Space</a>
     <a href="#careers" class="mobile-link">Careers</a>
     <a href="#faq" class="mobile-link">FAQ</a>
     <a href="#contact" class="mobile-link">Contact Us</a>
@@ -65,7 +67,7 @@
     </div>
     <div class="hero__content">
       <p class="hero__eyebrow anim-fade-up">WITH LOVE, FROM D SPOT</p>
-      <h1 class="hero__title anim-fade-up" style="--delay:.1s">Fresh food,<br>warmed by D Spot</h1>
+      <h1 class="hero__title anim-fade-up" style="--delay:.1s">Fresh Foods,<br>warmed by D Spot</h1>
       <p class="hero__description anim-fade-up" style="--delay:.2s">
         D Spot is a sun-inspired healthy café created around vibrant food,
         natural ingredients, and a warm way of eating well.
@@ -435,20 +437,192 @@
 
   <!-- ===== OPENING SOON ===== -->
   <section class="opening" id="opening">
-    <div class="opening__content">
-      <div class="opening__text">
-        <span class="eyebrow anim-fade-up">COMING SOON</span>
-        <h2 class="opening__title anim-fade-up" style="--delay:.1s">A new place to<br>nourish and gather</h2>
-        <p class="opening__body anim-fade-up" style="--delay:.15s">
-          D Spot is preparing to open its doors. We are building a space where fresh food,
-          warm energy, and thoughtful hospitality come together.
-        </p>
-        <a href="#contact" class="btn btn--primary anim-fade-up" style="--delay:.2s">STAY UPDATED <span
-            class="arrow">↗</span></a>
+    <div class="opening__container">
+      <div class="opening__visual anim-fade-up">
+        <img src="https://www.aelosuae.com/images/home/opening/cafe.png" alt="D Spot café interior" loading="lazy"
+          class="opening__image" />
       </div>
-      <div class="opening__visual anim-fade-up" style="--delay:.1s">
-        <img src="https://www.aelosuae.com/images/home/opening/cafe.png" alt="D Spot café" loading="lazy" />
-        <img src="https://www.aelosuae.com/images/home/opening/mark.png" alt="" class="opening__mark" />
+      <div class="opening__content">
+        <div class="opening__mark anim-fade-up">
+          <img src="https://www.aelosuae.com/images/home/opening/mark.png" alt="" />
+        </div>
+        <h2 class="opening__title anim-fade-up" style="--delay:.1s">Our first café is<br>opening soon</h2>
+        <p class="opening__body anim-fade-up" style="--delay:.15s">
+          D Spot is preparing to welcome its first guests with a menu inspired by sunshine, wellness, and vibrant
+          everyday eating.
+        </p>
+        <div class="opening__location anim-fade-up" style="--delay:.2s">
+          <svg class="opening__location-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <span>45 Al Reem St, Abu Dhabi, UAE 12345</span>
+        </div>
+        <form class="opening__form anim-fade-up" style="--delay:.25s" onsubmit="event.preventDefault();">
+          <div class="opening__field">
+            <input type="email" placeholder="Enter your email" class="opening__input" required
+              aria-label="Enter your email" />
+          </div>
+          <button type="submit" class="btn btn--white opening__btn">VISIT US SOON <span class="arrow">↗</span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3D ARCHITECTURAL MODEL SECTION ===== -->
+  <section class="building-3d" id="building-3d">
+    <div class="building-3d__shell">
+      <div class="building-3d__header anim-fade-up">
+        <div class="building-3d__header-left">
+          <span class="eyebrow">ARCHITECTURAL CONTEXT MODEL · D SPOT BY MAGAHIS</span>
+          <h2 class="building-3d__title">3D Building &amp; Site Model</h2>
+          <div class="building-3d__meta" aria-label="Model contents">
+            <span>2-Story Café</span>
+            <span class="meta-dot">·</span>
+            <span>Furnished 1F &amp; 2F</span>
+            <span class="meta-dot">·</span>
+            <span>Terrain &amp; Road</span>
+            <span class="meta-dot">·</span>
+            <span>Foliage</span>
+          </div>
+        </div>
+        <p class="building-3d__subtitle">
+          Drag to orbit 360°, scroll or pinch to zoom right inside the 1F &amp; 2F café interiors, or switch between <strong>Realistic</strong> and <strong>Clay Maquette</strong> architectural views.
+        </p>
+      </div>
+
+      <div class="building-3d__stage anim-fade-up" id="dspot-3d-stage" style="--delay:.1s">
+        <div class="building-3d__viewport" id="dspot-3d-viewport">
+          <canvas id="dspot-3d-canvas" aria-label="Interactive 3D architectural diorama model of the D Spot by Magahis building"></canvas>
+
+          <!-- Loading Overlay -->
+          <div class="building-3d__loader" id="dspot-3d-loader">
+            <div class="building-3d__spinner"></div>
+            <span id="dspot-3d-loader-text">Loading 3D Architectural Model…</span>
+          </div>
+
+          <!-- Top-Left Studio Callout Card -->
+          <div class="b3d-float-card b3d-float-card--tl">
+            <div class="b3d-float-card__head">
+              <span class="b3d-float-card__icon">✦</span>
+              <span>Flagship Maquette</span>
+            </div>
+            <p class="b3d-float-card__text">Zoom into the furnished 1F &amp; 2F interiors, cedar louver facade &amp; upper window bay.</p>
+          </div>
+
+          <!-- Floating Scale Bar Card (below top-right toolbar) -->
+          <div class="b3d-float-card b3d-float-card--scale">
+            <div class="b3d-float-card__head">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <line x1="12" y1="3" x2="12" y2="7" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+                <line x1="3" y1="12" x2="7" y2="12" />
+                <line x1="17" y1="12" x2="21" y2="12" />
+              </svg>
+              <span>In scale</span>
+            </div>
+            <div class="b3d-scale-ruler">
+              <div class="b3d-scale-nums">
+                <span>0</span><span>5</span><span>10</span><span>15 m</span>
+              </div>
+              <div class="b3d-scale-bar">
+                <span class="seg-dark"></span>
+                <span class="seg-light"></span>
+                <span class="seg-dark"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom-Left Material Swatches Card -->
+          <div class="b3d-float-card b3d-float-card--materials">
+            <div class="b3d-swatches" aria-label="Architectural palette">
+              <span class="b3d-swatch" title="Cream Stucco" style="--sw:#ebe3d5"><i></i>Stucco</span>
+              <span class="b3d-swatch" title="Cedar Louvers" style="--sw:#784829"><i></i>Cedar</span>
+              <span class="b3d-swatch" title="Brick Pavers" style="--sw:#b48f78"><i></i>Pavers</span>
+              <span class="b3d-swatch" title="Glazing" style="--sw:#a8cad8"><i></i>Glass</span>
+              <span class="b3d-swatch" title="Landscape" style="--sw:#648341"><i></i>Foliage</span>
+            </div>
+          </div>
+
+          <!-- Top-Right Toolbar -->
+          <div class="building-3d__toolbar" role="toolbar" aria-label="3D model display options">
+            <div class="building-3d__lighting" role="group" aria-label="Render style">
+              <button type="button" class="b3d-chip is-active" data-style="realistic" title="Textured Realistic Model">Realistic</button>
+              <button type="button" class="b3d-chip" data-style="clay" title="Architectural Clay Maquette">Clay</button>
+            </div>
+            <div class="building-3d__lighting" role="group" aria-label="Lighting time of day">
+              <button type="button" class="b3d-chip is-active" data-lighting="day" title="Daylight">Day</button>
+              <button type="button" class="b3d-chip" data-lighting="golden" title="Golden Hour">Golden</button>
+              <button type="button" class="b3d-chip" data-lighting="evening" title="Evening Lighting">Evening</button>
+            </div>
+            <button type="button" class="b3d-icon-btn" id="b3d-toggle-rotate" aria-pressed="false" title="Toggle slow turntable rotation">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <polyline points="21 3 21 9 15 9" />
+              </svg>
+              <span>Orbit</span>
+            </button>
+            <button type="button" class="b3d-icon-btn" id="b3d-toggle-trees" aria-pressed="true" title="Toggle surrounding context &amp; trees">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22v-6" />
+                <path d="M12 3l6 9H6l6-9z" />
+                <path d="M12 9l7 7H5l7-7z" />
+              </svg>
+              <span>Context</span>
+            </button>
+            <button type="button" class="b3d-icon-btn" id="b3d-fullscreen" aria-pressed="false" title="Fullscreen inspector">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Bottom-Center Camera Presets -->
+          <div class="building-3d__presets" role="group" aria-label="Camera inspection angles">
+            <button type="button" class="b3d-preset is-active" data-preset="hero">Isometric</button>
+            <button type="button" class="b3d-preset" data-preset="front">Front Facade</button>
+            <button type="button" class="b3d-preset" data-preset="secondfloor">2F Dining</button>
+            <button type="button" class="b3d-preset" data-preset="interior">1F Café</button>
+            <button type="button" class="b3d-preset" data-preset="aerial">Aerial Plan</button>
+          </div>
+
+          <!-- Bottom-Right Zoom & Reset Controls -->
+          <div class="building-3d__zoom">
+            <button type="button" class="b3d-zoom-btn" id="b3d-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+            <button type="button" class="b3d-zoom-btn" id="b3d-zoom-out" aria-label="Zoom out" title="Zoom out">&minus;</button>
+            <button type="button" class="b3d-zoom-btn b3d-zoom-btn--reset" id="b3d-reset" aria-label="Reset camera view" title="Reset view">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <polyline points="3 3 3 8 8 8" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architectural Spec Strip -->
+      <div class="building-3d__specs anim-fade-up" style="--delay:.15s">
+        <div class="b3d-spec">
+          <span class="b3d-spec__label">FACADE</span>
+          <span class="b3d-spec__value">Warm Stucco &amp; Horizontal Cedar Louvers</span>
+        </div>
+        <div class="b3d-spec">
+          <span class="b3d-spec__label">SIGNAGE</span>
+          <span class="b3d-spec__value">Illuminated D-Cup Emblem &amp; D SPOT by Magahis</span>
+        </div>
+        <div class="b3d-spec">
+          <span class="b3d-spec__label">UPPER LEVEL</span>
+          <span class="b3d-spec__value">Sloped Timber Soffit &amp; 2F Window Bay</span>
+        </div>
+        <div class="b3d-spec">
+          <span class="b3d-spec__label">SITE CONTEXT</span>
+          <span class="b3d-spec__value">Rounded Diorama Plinth, Street &amp; Carport</span>
+        </div>
       </div>
     </div>
   </section>
@@ -588,6 +762,7 @@
           <a href="#products">Menu</a>
           <a href="#manifesto">Our Mission</a>
           <a href="#about">About Us</a>
+          <a href="#building-3d">3D Space</a>
         </div>
         <div class="footer__col">
           <h4 class="footer__col-title">Company</h4>
@@ -610,6 +785,10 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="vendor/RoomEnvironment.js"></script>
+  <script src="dspot-3d.js"></script>
 </body>
 
 </html>

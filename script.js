@@ -411,6 +411,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // ===== OPENING FORM SUBMISSION =====
+  const openingForm = document.querySelector('.opening__form');
+  if (openingForm) {
+    openingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = openingForm.querySelector('.opening__input');
+      const btn = openingForm.querySelector('.opening__btn');
+      if (input && input.value) {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = 'THANK YOU! ✦';
+        btn.style.opacity = '0.9';
+        input.value = '';
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.style.opacity = '1';
+        }, 3000);
+      }
+    });
+  }
+
   // ===== INITIAL TRIGGER =====
   handleScroll();
   updateProgress();
